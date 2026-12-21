@@ -31,7 +31,7 @@ function readJson(req) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
-  if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { status: "ok", items: items.length });
+  if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { status: "ok" });
   if (req.method === "GET" && url.pathname === "/") return send(res, 200, page, "text/html");
 
   if (url.pathname === "/api/items") {
@@ -43,7 +43,7 @@ const server = http.createServer(async (req, res) => {
       if (!name || qty < 1) {
         return send(res, 400, { error: "name is required and qty must be a whole number of at least 1" });
       }
-      const item = { id: nextId++, name, qty };
+      const item = { id: nextId++, name, qty: 1 };
       items.push(item);
       return send(res, 201, item);
     }
